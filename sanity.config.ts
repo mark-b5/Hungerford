@@ -19,6 +19,8 @@ import { assistWithPresets } from "@/sanity/plugins/assist";
 import author from "@/sanity/schemas/documents/author";
 import post from "@/sanity/schemas/documents/post";
 import settings from "@/sanity/schemas/singletons/settings";
+import testimonial from "@/sanity/schemas/documents/testimonial";
+import heroSection from "@/sanity/schemas/documents/heroSection";
 import { resolveHref } from "@/sanity/lib/utils";
 
 const homeLocation = {
@@ -37,6 +39,8 @@ export default defineConfig({
       // Documents
       post,
       author,
+      testimonial,
+      heroSection,
     ],
   },
   plugins: [

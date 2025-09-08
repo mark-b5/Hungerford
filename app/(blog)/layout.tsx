@@ -7,7 +7,7 @@ import {
   toPlainText,
   type PortableTextBlock,
 } from "next-sanity";
-import { Inter } from "next/font/google";
+import { STIX_Two_Text, Noto_Sans } from "next/font/google";
 import { draftMode } from "next/headers";
 
 import AlertBanner from "./alert-banner";
@@ -49,10 +49,16 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const inter = Inter({
-  variable: "--font-inter",
+const stixTwoText = STIX_Two_Text({
   subsets: ["latin"],
-  display: "swap",
+  weight: ["400", "600", "700"],
+  variable: "--font-stix-two-text",
+});
+
+const notoSans = Noto_Sans({
+  subsets: ["latin"],
+  weight: ["400", "700"], // Add other weights if needed
+  variable: "--font-noto-sans",
 });
 
 export default async function RootLayout({
@@ -65,12 +71,12 @@ export default async function RootLayout({
   const { isEnabled: isDraftMode } = await draftMode();
 
   return (
-    <html lang="en" className={`${inter.variable} bg-white text-black`}>
+    <html lang="en" className={`${stixTwoText.className} ${notoSans.variable}`}>
       <body>
         <section className="min-h-screen">
-          {isDraftMode && <AlertBanner />}
+          {/* {isDraftMode && <AlertBanner />} */}
           <main>{children}</main>
-          <footer className="bg-accent-1 border-accent-2 border-t">
+          {/* <footer className="bg-accent-1 border-accent-2 border-t">
             <div className="container mx-auto px-5">
               {footer.length > 0 ? (
                 <PortableText
@@ -99,7 +105,7 @@ export default async function RootLayout({
                 </div>
               )}
             </div>
-          </footer>
+          </footer> */}
         </section>
         {isDraftMode && <VisualEditing />}
         <SpeedInsights />
