@@ -16,9 +16,13 @@ const Steps = (props) => {
               is unlike any other race. Sign up over at ultraruns.com
             </p>
             <div className="steps-actions">
-              <button className="thq-button-animated thq-button-filled steps-button">
+              <a
+                href="https://ultrasignup.com/register.aspx?did=119606"
+                className="thq-button-animated thq-button-filled steps-button"
+                target="_blank"
+              >
                 <span className="thq-body-small">Sign Up</span>
-              </button>
+              </a>
             </div>
           </div>
           <div className="steps-container3">

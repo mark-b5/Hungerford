@@ -108,3 +108,11 @@
     transform: translateY(calc(-100% - 16px));
   }
 }
+
+/* Make the Details button text green and match its border (no hover changes) */
+.hero-button2 {
+  color: var(--hero-outline-green, #2e7d32);
+}
+.hero-button2.thq-button-outline {
+  border-color: var(--hero-outline-green, #2e7d32);
+}

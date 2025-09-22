@@ -134,6 +134,22 @@
   z-index: 1;
 }
 
+/* Brown background wrapper for alternating SideBySide sections */
+.maps-brown {
+  /* background-color: #6b4f3b; brown */
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+/* Brown slanted background variant for alternating SideBySide sections */
+.maps-brown .maps-accent2-bg {
+  /* background: #6b4f3b; dark brown base */
+}
+.maps-brown .maps-accent1-bg {
+  /* background: #5a4534; slightly darker layer */
+  /* opacity: 0.9; */
+}
+
 /* Responsive styles */
 @media (max-width: 767px) {
   .race-maps-container {

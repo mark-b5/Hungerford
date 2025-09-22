@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 import PropTypes from "prop-types";
 
@@ -8,26 +9,44 @@ const Navbar = (props) => {
   return (
     <header className="navbar-container">
       <header data-thq="thq-navbar" className="navbar-navbar-interactive">
-        <img
-          alt={props.logoAlt}
-          src="/htr_logo.svg"
-          className="navbar-image1"
-        />
+        <Link href="/" aria-label="Home">
+          <img
+            alt={props.logoAlt}
+            src="/htr_logo.svg"
+            className="navbar-image1"
+          />
+        </Link>
         <div data-thq="thq-navbar-nav" className="navbar-desktop-menu">
           <nav className="navbar-links1">
-            <span className="thq-link thq-body-small">Home</span>
-            <span className="thq-link thq-body-small">Race Info</span>
-            <span className="thq-link thq-body-small">Registration</span>
-            <span className="thq-link thq-body-small">Course Map</span>
-            <span className="thq-link thq-body-small">Contact Us</span>
+            <Link href="/" className="thq-link thq-body-small">
+              Home
+            </Link>
+            <Link href="/race-info" className="thq-link thq-body-small">
+              Race Info
+            </Link>
+            <Link href="/registration" className="thq-link thq-body-small">
+              Registration
+            </Link>
+            <Link href="/course-map" className="thq-link thq-body-small">
+              Course Map
+            </Link>
+            <Link href="/contact" className="thq-link thq-body-small">
+              Contact Us
+            </Link>
           </nav>
           <div className="navbar-buttons1">
-            <button className="navbar-action11 thq-button-animated thq-button-filled">
+            <Link
+              href="/registration"
+              className="navbar-action11 thq-button-animated thq-button-filled"
+            >
               <span className="thq-body-small">Register Now</span>
-            </button>
-            <button className="navbar-action21 thq-button-outline thq-button-animated">
-              <span className="thq-body-small">Volunteer</span>
-            </button>
+            </Link>
+            <Link
+              href="/race-info"
+              className="navbar-action21 thq-button-outline thq-button-animated"
+            >
+              <span className="thq-body-small">Details</span>
+            </Link>
           </div>
         </div>
         <div data-thq="thq-burger-menu" className="navbar-burger-menu">
@@ -38,11 +57,13 @@ const Navbar = (props) => {
         <div data-thq="thq-mobile-menu" className="navbar-mobile-menu">
           <div className="navbar-nav">
             <div className="navbar-top">
-              <img
-                alt={props.logoAlt}
-                src={props.logoSrc}
-                className="navbar-logo"
-              />
+              <Link href="/" aria-label="Home">
+                <img
+                  alt={props.logoAlt}
+                  src={props.logoSrc}
+                  className="navbar-logo"
+                />
+              </Link>
               <div data-thq="thq-close-menu" className="navbar-close-menu">
                 <svg viewBox="0 0 1024 1024" className="navbar-icon3">
                   <path d="M810 274l-238 238 238 238-60 60-238-238-238 238-60-60 238-238-238-238 60-60 238 238 238-238z"></path>
@@ -50,11 +71,21 @@ const Navbar = (props) => {
               </div>
             </div>
             <nav className="navbar-links2">
-              <span className="thq-link thq-body-small">{props.link1}</span>
-              <span className="thq-link thq-body-small">{props.link2}</span>
-              <span className="thq-link thq-body-small">{props.link3}</span>
-              <span className="thq-link thq-body-small">{props.link4}</span>
-              <span className="thq-link thq-body-small">{props.link5}</span>
+              <Link href="/" className="thq-link thq-body-small">
+                {props.link1}
+              </Link>
+              <Link href="/race-info" className="thq-link thq-body-small">
+                {props.link2}
+              </Link>
+              <Link href="/registration" className="thq-link thq-body-small">
+                {props.link3}
+              </Link>
+              <Link href="/course-map" className="thq-link thq-body-small">
+                {props.link4}
+              </Link>
+              <Link href="/contact" className="thq-link thq-body-small">
+                {props.link5}
+              </Link>
             </nav>
           </div>
           <div className="navbar-buttons2">
