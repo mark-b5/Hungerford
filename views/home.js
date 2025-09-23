@@ -1,3 +1,4 @@
+// pages/index.js (or pages/home.js if that's what you're using)
 import React from "react";
 
 import Navbar from "../components/navbar";
@@ -17,19 +18,20 @@ import Testimonial from "../components/testimonial";
 import Contact from "../components/contact";
 import Footer from "../components/footer";
 import Maps from "../components/maps";
+
 import { client } from "@/sanity/lib/client";
 import { HERO_QUERY } from "@/sanity/queries";
+
 import "./home.css";
 
-const Home = async (props) => {
-  const hero = await client.fetch(HERO_QUERY);
+const Home = ({ hero, testimonials }) => {
   return (
     <div className="home-container">
       <Navbar />
       <Hero
-        heading1={hero.headline}
-        content1={hero.subtext}
-        images={hero.carouselImages}
+        heading1={hero?.headline || ""}
+        content1={hero?.subtext || ""}
+        images={hero?.carouselImages || []}
       />
       <SideBySide photoLeft={false}>
         <SideBySideText header="Do You Have What It Takes?">
@@ -57,7 +59,7 @@ const Home = async (props) => {
       </SideBySide>
       <Maps />
       <Steps />
-      <Testimonial testimonials={props.testimonials} />
+      <Testimonial testimonials={testimonials || []} />
       <Contact />
       <Footer content3="Designed by Trailblazers Design Studio" />
     </div>
@@ -65,3 +67,21 @@ const Home = async (props) => {
 };
 
 export default Home;
+
+// ✅ Fetch Sanity data at build time
+export async function getStaticProps() {
+  try {
+    const hero = await client.fetch(HERO_QUERY);
+
+    // TODO: replace with your actual testimonials query
+    const testimonials = [];
+
+    return {
+      props: { hero, testimonials },
+      revalidate: 60, // ISR
+    };
+  } catch (err) {
+    console.error("Sanity fetch failed in home:", err.message);
+    return { notFound: true };
+  }
+}

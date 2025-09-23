@@ -4,7 +4,6 @@ export default defineType({
   name: "testimonial",
   title: "Testimonial",
   type: "document",
-  __experimental_actions: ["update", "publish"], // disables create & delete
   fields: [
     defineField({ name: "heading", title: "Heading", type: "string" }),
     defineField({ name: "content", title: "Intro Content", type: "text" }),

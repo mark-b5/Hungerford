@@ -1,22 +1,25 @@
-import React from "react";
+"use client";
 
+import React from "react";
 import PropTypes from "prop-types";
+import { client } from "@/sanity/lib/client";
+import { TESTIMONIALS_QUERY } from "@/sanity/queries";
 
 import "./testimonial.css";
 
-const Testimonial = (props) => {
-  console.log("testimonials props:", props);
+const Testimonial = async (props) => {
+  const testimonials = await client.fetch(TESTIMONIALS_QUERY);
   return (
     <div className="thq-section-padding">
       <div className="testimonial-max-width thq-section-max-width">
         <div className="testimonial-container10">
-          <h2 className="thq-heading-2">{props.testimonials.heading}</h2>
+          <h2 className="thq-heading-2">{testimonials.heading}</h2>
           <span className="testimonial-text11 thq-body-small">
-            {props.testimonials.content}
+            {testimonials.content}
           </span>
         </div>
         <div className="thq-grid-2">
-          {props.testimonials.testimonials.map((testimonial, index) => (
+          {testimonials.testimonials.map((testimonial, index) => (
             <div className="thq-animated-card-bg-2" key={index}>
               <div className="thq-animated-card-bg-1">
                 <div

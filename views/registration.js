@@ -17,12 +17,9 @@ import Testimonial from "../components/testimonial";
 import Contact from "../components/contact";
 import Footer from "../components/footer";
 import Maps from "../components/maps";
-import { client } from "@/sanity/lib/client";
-import { HERO_QUERY } from "@/sanity/queries";
 import "./home.css";
 
 const Home = async (props) => {
-  const hero = await client.fetch(HERO_QUERY);
   return (
     <div className="home-container">
       <Navbar />
